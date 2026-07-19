@@ -1,0 +1,156 @@
+{
+  "theme": "dark_and_light_toggle",
+  "typography": {
+    "headings_font": "Manrope",
+    "body_font": "IBM Plex Sans",
+    "hierarchy": {
+      "H1": "text-4xl sm:text-5xl tracking-tight",
+      "H2": "text-2xl sm:text-3xl tracking-tight",
+      "H3": "text-xl sm:text-2xl",
+      "H4": "text-lg sm:text-xl",
+      "Body": "text-sm md:text-base"
+    },
+    "rules": [
+      "Do not use Inter, Roboto, or Open Sans for headings.",
+      "Headlines > 32px MUST use tracking-tight.",
+      "Overlines / Labels MUST be Uppercase + Tiny + Wide Spacing (tracking-[0.2em]).",
+      "Use leading-none for headers and leading-relaxed for body."
+    ]
+  },
+  "colors": {
+    "archetype": "ARCHETYPE 4: SWISS & HIGH-CONTRAST",
+    "dark_mode": {
+      "background": "#08080A",
+      "surface": "#121215",
+      "border": "rgba(255, 255, 255, 0.08)",
+      "text_primary": "#EDEDED",
+      "text_secondary": "#8A8A93",
+      "primary_action": "#FFFFFF",
+      "primary_action_text": "#000000",
+      "ai_accent": "#5E6AD2"
+    },
+    "light_mode": {
+      "background": "#F7F7F9",
+      "surface": "#FFFFFF",
+      "border": "rgba(0, 0, 0, 0.08)",
+      "text_primary": "#111111",
+      "text_secondary": "#666666",
+      "primary_action": "#000000",
+      "primary_action_text": "#FFFFFF",
+      "ai_accent": "#4853B8"
+    },
+    "rules": [
+      "Color is Function Only. 95% of the UI should be monochrome.",
+      "Never use pure #000000 or #808080. Tint greys with cool blue.",
+      "Ensure hover states explicitly set text color.",
+      "Only use primary / brand color for CTAs. Limit the use of primary color.",
+      "Do NOT use teal green or teal blue (#1B93A4) for dashboards. AI forbidden color: #7351B7"
+    ]
+  },
+  "visual enhancers": {
+    "surfaces": {
+      "dashboard_cards": "Flat background, 1px subtle border (border-border), no shadow. Max 8px border-radius.",
+      "headers": "Glassmorphism: High opacity background, backdrop-blur-xl, 1px delicate inner stroke. Never fully transparent."
+    },
+    "textures": "Subtle noise overlay for backgrounds to kill the digital flatness."
+  },
+  "component name": [
+    "Sidebar Navigation",
+    "Command Palette",
+    "Metric Cards",
+    "Kanban Board for Recruitment",
+    "AI Chat Assistant Interface",
+    "Data Tables for Employee Directory",
+    "Calendar for Leave Management"
+  ],
+  "grids": {
+    "strategy": "High Density Grid (For Dashboards / Analytics)",
+    "rules": [
+      "Base Grid: grid-cols-1 md:grid-cols-3 lg:grid-cols-4 with gap-4 or gap-6.",
+      "Widget Spans: Summary metric (col-span-1), Main chart (col-span-2 row-span-2), List (col-span-1 row-span-2)."
+    ]
+  },
+  "layouts": {
+    "rules": [
+      "Sidebar Navigation: Fixed left sidebar (240px-280px).",
+      "Command Dashboard Vibe: Active items as lists, charts separated in an Insights tab.",
+      "Every pixel utilized. Use h-full on children.",
+      "Grid items must be direct children of grid containers."
+    ]
+  },
+  "motion": {
+    "rules": [
+      "Minimalist. Use micro-interactions for feedback.",
+      "Never use `transition: all`. Specify properties.",
+      "Skeleton screens with shimmer instead of spinners.",
+      "Respect prefers-reduced-motion."
+    ]
+  },
+  "accessibility": [
+    "Normal Text minimum 4.5:1 contrast ratio.",
+    "Hover states must have higher contrast than default states.",
+    "Add aria-hidden='true' to purely decorative elements.",
+    "All interactive elements MUST include data-testid attribute (e.g., data-testid='login-submit-button')."
+  ],
+  "media": {
+    "icons": {
+      "library": "@phosphor-icons/react",
+      "installation_command": "yarn add @phosphor-icons/react",
+      "rules": "Use Phosphor Icons for a crisp, technical look. Do not use Emojis."
+    }
+  },
+  "3d libraries": {
+    "usage": "Minimal for Dashboard. Do not overuse.",
+    "recommendation": "Use Recharts or Shadcn Charts for 2D data visualization. No complex 3D libraries required for this clean dashboard aesthetic."
+  },
+  "image urls": {
+    "employee_avatars": [
+      {
+        "url": "https://images.pexels.com/photos/37148308/pexels-photo-37148308.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Employee / Admin Headshot 1"
+      },
+      {
+        "url": "https://images.pexels.com/photos/29852852/pexels-photo-29852852.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Employee / Admin Headshot 2"
+      }
+    ],
+    "ai_agent_backgrounds": [
+      {
+        "url": "https://images.pexels.com/photos/7130491/pexels-photo-7130491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Abstract Background for AI Assistant Interface"
+      }
+    ]
+  },
+  "component_path": "/app/frontend/src/components/ui/",
+  "instructions_to_main_agent": [
+    "You are building an enterprise HRMS with a 'Linear / Notion' aesthetic: ultra-clean, monochrome-dominant, precise, and fast-feeling.",
+    "Build out all 9 modules specified in the original problem statement (AI Chat, Employee Dir, Leave, Attendance, Recruitment, Payroll, Knowledge, Performance, Analytics).",
+    "Seed rich demo data so the dashboard is immediately meaningful upon loading.",
+    "Implement JWT auth logic with Admin/HR/Employee roles and role-based views.",
+    "Use standard JS, not TSX. Create standard React components in .js files.",
+    "Ensure the layout has a sidebar and a top bar with user profile/notifications.",
+    "Override default tablist height in Shadcn to h-auto.",
+    "Create the data-testid attributes for testing."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "You tend to converge toward generic outputs. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Do not use dark colors as gradients.",
+    "Don't make generic centered layouts. Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "You MUST NOT apply universal transition (transition: all).",
+    "You MUST NOT center align the app container (.App { text-align: center; } is FORBIDDEN).",
+    "Always use modern button styles (sharp or pill-shaped) with interaction animations.",
+    "NEVER use AI assistant Emoji characters (like 🤖🧠) for icons. Use proper Phosphor Icons.",
+    "Every interaction needs micro-animations (hover states, focus states).",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Main agent must use provided image URLs. NEVER use placeholder URLs.",
+    "Prioritize using pre-existing components from src/components/ui.",
+    "Use Sonner for toasts located in /app/frontend/src/components/ui/sonner.js."
+  ],
+  "GENERAL UI UX DESIGN GUIDELINES": [
+    "All interactive and key informational elements MUST include a data-testid attribute to facilitate robust automated testing.",
+    "Maintain strict optical alignment.",
+    "Ensure consistent spacing scaling utilizing Tailwind units.",
+    "CRITICAL: DO NOT use complete transparent background in header, overlays, or any surface that has content under it."
+  ]
+}
